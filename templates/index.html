@@ -1,0 +1,232 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Agriconnect | Fresh From the Farm{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="creative-hero">
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+        <span class="eyebrow hero-eyebrow">A BETTER WAY TO GROW TOGETHER</span>
+
+        <h1>From the soil.<br>To your <em>soul.</em></h1>
+
+        <p>
+            Discover fresh agricultural products and connect directly
+            with the farmers who grow them.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="{{ url_for('products') }}" class="button-light">
+                Explore Marketplace ↗
+            </a>
+            <a href="{{ url_for('register') }}" class="button-outline">
+                Join as a Farmer
+            </a>
+        </div>
+    </div>
+
+    <div class="hero-bottom">
+        <span>FRESH HARVESTS · DIRECT CONNECTIONS</span>
+        <span>01 / AGRICONNECT</span>
+    </div>
+
+    <div class="hero-stamp">GROWN<br>WITH<br>CARE ✳</div>
+</section>
+
+<!-- INTRO -->
+<section class="intro-section">
+    <div class="intro-small">01 — THE AGRICONNECT IDEA</div>
+
+    <div class="intro-main">
+        <h2>Where every harvest<br>finds its <em>home.</em></h2>
+        <div class="intro-description">
+            <p>
+                We believe the people who grow our food deserve a direct
+                connection with the people who enjoy it.
+            </p>
+            <a href="#about" class="underlined-link">Discover our story ↗</a>
+        </div>
+    </div>
+</section>
+
+<!-- CATEGORY SHOWCASE -->
+<section class="category-showcase">
+    <div class="section-topline">
+        <span>02 — EXPLORE THE HARVEST</span>
+        <span>FIND WHAT'S FRESH ↓</span>
+    </div>
+
+    <div class="section-title-row">
+        <h2>Nature's <em>collection.</em></h2>
+        <p>Explore the goodness grown by our farmers.</p>
+    </div>
+
+    <div class="creative-categories">
+        <a href="{{ url_for('products', category='Fruits') }}" class="creative-category cat-fruit">
+            <div class="category-number">01 / FRESH PICKS</div>
+            <div class="category-symbol">🍊</div>
+            <div>
+                <h3>Fruits</h3>
+                <span>Sweetness from nature ↗</span>
+            </div>
+        </a>
+
+        <a href="{{ url_for('products', category='Vegetables') }}" class="creative-category cat-vegetable">
+            <div class="category-number">02 / GREEN GOODNESS</div>
+            <div class="category-symbol">🥬</div>
+            <div>
+                <h3>Vegetables</h3>
+                <span>Fresh from the fields ↗</span>
+            </div>
+        </a>
+
+        <a href="{{ url_for('products', category='Grains') }}" class="creative-category cat-grain">
+            <div class="category-number">03 / DAILY HARVEST</div>
+            <div class="category-symbol">🌾</div>
+            <div>
+                <h3>Grains</h3>
+                <span>Goodness in every grain ↗</span>
+            </div>
+        </a>
+
+        <a href="{{ url_for('products', category='Commercial Products') }}" class="creative-category cat-commercial">
+            <div class="category-number">04 / FARM PRODUCE</div>
+            <div class="category-symbol">🌱</div>
+            <div>
+                <h3>Commercial</h3>
+                <span>Explore farm produce ↗</span>
+            </div>
+        </a>
+    </div>
+</section>
+
+<!-- PRODUCT SHOWCASE -->
+<section class="product-showcase">
+    <div class="section-topline">
+        <span>03 — STRAIGHT FROM OUR FARMERS</span>
+        <a href="{{ url_for('products') }}">VIEW ALL PRODUCTS ↗</a>
+    </div>
+
+    <div class="section-title-row">
+        <h2>Freshly <em>gathered.</em></h2>
+        <p>Explore what's available today on Agriconnect.</p>
+    </div>
+
+    <div class="editorial-products">
+        {% for product in products %}
+        <a href="{{ url_for('product_detail', product_id=product.id) }}"
+           class="editorial-product">
+
+            <div class="editorial-image">
+                <img src="{{ url_for('static', filename='uploads/' + product.image) }}"
+                     alt="{{ product.product_name }}">
+                <span class="image-arrow">↗</span>
+            </div>
+
+            <div class="editorial-product-meta">
+                <h3>{{ product.product_name }}</h3>
+                <span>₹{{ "%.2f"|format(product.price) }} / kg</span>
+            </div>
+
+            <p>Available: {{ product.quantity }} kg</p>
+        </a>
+        {% else %}
+        <div class="empty-products">
+            <span>🌱</span>
+            <h3>The next harvest is on its way.</h3>
+            <p>New products from our farmers will appear here.</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="showcase-action">
+        <a href="{{ url_for('products') }}" class="button-dark">
+            Discover All Products ↗
+        </a>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="story-section" id="about">
+    <div class="story-image">
+        <div class="story-image-label">ROOTED IN THE LAND · BUILT FOR EVERYONE</div>
+    </div>
+
+    <div class="story-copy">
+        <span class="eyebrow">04 — OUR STORY</span>
+        <h2>Closer to the<br>people behind<br>your <em>food.</em></h2>
+
+        <p>
+            Agriconnect is a marketplace that helps farmers showcase
+            their agricultural products online and helps buyers
+            discover fresh produce directly from its source.
+        </p>
+
+        <p>
+            Farmers can manage their products, prices and quantities.
+            Buyers can explore products and contact farmers directly.
+        </p>
+
+        <a href="{{ url_for('products') }}" class="underlined-link">
+            Explore the marketplace ↗
+        </a>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="steps-section">
+    <div class="section-topline">
+        <span>05 — SIMPLE BY NATURE</span>
+        <span>HOW IT WORKS</span>
+    </div>
+
+    <h2>From farm to buyer.<br><em>Four simple steps.</em></h2>
+
+    <div class="steps-grid">
+        <div class="step-item">
+            <span>01</span>
+            <div class="step-icon">👨‍🌾</div>
+            <h3>Join Agriconnect</h3>
+            <p>Farmers create an account and become part of our community.</p>
+        </div>
+
+        <div class="step-item">
+            <span>02</span>
+            <div class="step-icon">📸</div>
+            <h3>Share Your Harvest</h3>
+            <p>Upload product photos, descriptions, prices and quantities.</p>
+        </div>
+
+        <div class="step-item">
+            <span>03</span>
+            <div class="step-icon">🛒</div>
+            <h3>Explore Products</h3>
+            <p>Buyers discover fresh produce from registered farmers.</p>
+        </div>
+
+        <div class="step-item">
+            <span>04</span>
+            <div class="step-icon">💬</div>
+            <h3>Connect Directly</h3>
+            <p>Buyers contact farmers to discuss the products.</p>
+        </div>
+    </div>
+</section>
+
+<!-- CALL TO ACTION -->
+<section class="closing-section">
+    <span class="eyebrow">LET'S GROW SOMETHING GOOD</span>
+    <h2>Your harvest has<br>a place <em>here.</em></h2>
+    <p>Join a growing community connecting farms and families.</p>
+
+    <div class="hero-buttons">
+        <a href="{{ url_for('register') }}" class="button-light">Join Agriconnect ↗</a>
+        <a href="{{ url_for('products') }}" class="button-outline">Explore Products</a>
+    </div>
+</section>
+
+{% endblock %}
